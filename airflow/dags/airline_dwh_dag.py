@@ -19,7 +19,7 @@ with DAG(
     schedule="@daily",
     catchup=True,                     # Включаем Backfill (автопрогон за прошлые даты)
     max_active_runs=1,                # Выполняем дни строго по очереди, чтобы не положить ноутбук
-    tags=["dwh", "spark", "pet-project"],
+    tags=["dwh", "spark"],
 ) as dag:
 
     with TaskGroup(group_id="extract_to_stg") as extract_group:

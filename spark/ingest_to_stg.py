@@ -40,7 +40,7 @@ def main():
 
     spark = (
         SparkSession.builder
-        .appName(f"Ingest_bookings_{args.table}")
+        .appName(f"Ingest_stg_{args.table}")
         .getOrCreate()
     )
 
@@ -62,12 +62,25 @@ def main():
         print(f"[INCREMENTAL] Загрузка {args.table} за {args.load_date} -> {target_table}")
         formatted_query = config["query"].format(load_date=args.load_date)
         subquery = f"({formatted_query}) AS src"
+        predicates = config.get("predicates")
+
+        if predicates:
+            df = spark.read.jdbc(
+                url=jdbc_url,
+                table=subquery,
+                predicates=predicates,
+                properties=db_props
+            )
+        else:
+            df = spark.read.jdbc(url=jdbc_url, table=subquery, properties=db_props)
 
         df = (
-            spark.read.jdbc(url=jdbc_url, table=subquery, properties=db_props)
-            .withColumn("loaded_at", F.current_timestamp())
+            df.withColumn("loaded_at", F.current_timestamp())
             .withColumn("batch_date", F.lit(args.load_date).cast("date"))
         )
+
+        print(f"[INFO] Количество партиций DataFrame: {df.rdd.getNumPartitions()}")
+
         row_count = df.count()
         if row_count > 0:
             delete_existing_batch(spark, jdbc_url, db_props, target_table, args.load_date)

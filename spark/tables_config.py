@@ -32,7 +32,13 @@ TABLES_CONFIG = {
     },
     "bookings": {
         "mode": "incremental",
-        "query": "SELECT * FROM bookings.bookings WHERE book_date::date = '{load_date}'"
+        "query": "SELECT * FROM bookings.bookings WHERE book_date::date = '{load_date}'",
+        "predicates": [
+                "book_ref < '900000'",
+                "book_ref >= '900000' AND book_ref < 'I00000'",
+                "book_ref >= 'I00000' AND book_ref < 'R00000'",
+                "book_ref >= 'R00000'"
+            ]
     },
     "tickets": {
         "mode": "incremental",

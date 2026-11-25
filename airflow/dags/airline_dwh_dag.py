@@ -4,7 +4,7 @@ from airflow.operators.bash import BashOperator
 from airflow.utils.task_group import TaskGroup
 
 SPARK_CMD = (
-    "docker compose -f /opt/project/docker-compose.yml run --rm spark "
+    "docker compose -p airline-data-pipeline -f /opt/project/docker-compose.yml run --rm spark "
     "--master local[*] "
     "--jars /opt/spark-extra-jars/postgresql-42.7.14.jar "
     "/opt/spark-apps/ingest_to_stg.py"

@@ -4,10 +4,10 @@ services:
     image: apache/spark:3.5.6
     working_dir: /opt/spark-apps
     volumes:
-      - ./spark:/opt/spark-apps
-      - ./drivers/postgresql-42.7.14.jar:/opt/spark-extra-jars/postgresql-42.7.14.jar:ro
+      - C:/Users/german/Projects/airline-data-pipeline/spark:/opt/spark-apps
+      - C:/Users/german/Projects/airline-data-pipeline/drivers/postgresql-42.7.14.jar:/opt/spark-extra-jars/postgresql-42.7.14.jar:ro
     env_file:
-      - .env
+      - /opt/project/.env
     extra_hosts:
       - "host.docker.internal:host-gateway"
     entrypoint: ["/opt/spark/bin/spark-submit"]

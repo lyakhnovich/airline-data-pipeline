@@ -1,4 +1,5 @@
 .env
 .venv/
 .idea/
+spark/parquet_data
 __pycache__/
